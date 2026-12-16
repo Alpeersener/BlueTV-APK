@@ -16,13 +16,19 @@ jobs:
           find . -maxdepth 3 -iname "*.zip" -exec unzip -o {} \;
           APP_GRADLE=$(find . -path "*/app/build.gradle.kts" | head -n 1)
           if [ -z "$APP_GRADLE" ]; then
-            echo "HATA: app/build.gradle.kts bulunamadi! Lutfen Code sekmesinden proje ZIP dosyasini yukleyin."
+            echo "HATA: app/build.gradle.kts bulunamadi! Code sekmesinden proje ZIP dosyasini yukleyin."
             exit 1
           fi
           PROJECT_DIR=$(dirname "$(dirname "$APP_GRADLE")")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
           cd "$PROJECT_DIR"
           sed -i 's/package="com.bluetv.iptv"//g' app/src/main/AndroidManifest.xml || true
+          python3 -c '
+          p = "app/src/main/java/com/bluetv/iptv/data/IptvRepository.kt"
+          s = open(p).read()
+          s = s.replace("Regex(\"$attrName=\"([^\"]*)\"\"", "Regex(\"\"\"$attrName=\"([^\"]*)\"\"\"\"")
+          open(p, "w").write(s)
+          ' || true
           if [ ! -f "settings.gradle.kts" ]; then
             printf 'pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }\nrootProject.name = "BlueTV"\ninclude(":app")\n' > settings.gradle.kts
           fi
@@ -51,7 +57,7 @@ jobs:
 
       - name: Build Debug APK
         working-directory: ${{ env.PROJECT_DIR }}
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
