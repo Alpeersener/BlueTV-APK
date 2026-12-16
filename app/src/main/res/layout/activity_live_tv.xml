@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F19"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/btnOpenSettings"
+        android:layout_width="240dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_tv_focus_selector"
+        android:ellipsize="end"
+        android:focusable="true"
+        android:gravity="center"
+        android:maxLines="1"
+        android:nextFocusDown="@id/rvCategories"
+        android:nextFocusRight="@id/rvChannels"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:text="⚙ Ayarlar (TiviMate)"
+        android:textColor="#38BDF8"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCategories"
+        android:layout_width="240dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:nextFocusRight="@id/rvChannels"
+        android:nextFocusUp="@id/btnOpenSettings"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnOpenSettings" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvChannels"
+        android:layout_width="360dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="16dp"
+        android:nextFocusLeft="@id/rvCategories"
+        android:nextFocusRight="@id/playerPreviewContainer"
+        app:layout_constraintStart_toEndOf="@id/rvCategories" />
+
+    <FrameLayout
+        android:id="@+id/playerPreviewContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:background="@drawable/bg_tv_focus_selector"
+        android:focusable="true"
+        android:nextFocusLeft="@id/rvChannels"
+        app:layout_constraintDimensionRatio="16:9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/rvChannels"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <org.videolan.libvlc.util.VLCVideoLayout
+            android:id="@+id/vlcPreviewLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/epgDetailContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:background="#111827"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/rvChannels"
+        app:layout_constraintTop_toBottomOf="@id/playerPreviewContainer">
+
+        <TextView
+            android:id="@+id/tvCurrentProgramTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kanal Seçiniz"
+            android:textColor="#F8FAFC"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCurrentProgramDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:maxLines="5"
+            android:text="Kumanda ile kanal seçip önizlemeyi başlatabilirsiniz. Menü tuşu ile HW/SW çözücü değişir."
+            android:textColor="#94A3B8"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

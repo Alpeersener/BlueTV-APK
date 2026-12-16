@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F19"
+    android:padding="28dp">
+
+    <TextView
+        android:id="@+id/tvPlaylistsHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Oynatma Listeleri (Xtream Codes &amp; M3U)"
+        android:textColor="#F8FAFC"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/addButtonsRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvPlaylistsHeader">
+
+        <TextView
+            android:id="@+id/btnAddXtream"
+            android:layout_width="0dp"
+            android:layout_height="54dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tv_focus_selector"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusDown="@id/rvPlaylists"
+            android:nextFocusRight="@id/btnAddM3u"
+            android:text="+ Xtream Codes Girişi Ekle"
+            android:textColor="#38BDF8"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnAddM3u"
+            android:layout_width="0dp"
+            android:layout_height="54dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tv_focus_selector"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusDown="@id/rvPlaylists"
+            android:nextFocusLeft="@id/btnAddXtream"
+            android:text="+ M3U URL Ekle"
+            android:textColor="#38BDF8"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPlaylists"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="18dp"
+        android:nextFocusUp="@id/btnAddXtream"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/addButtonsRow" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
